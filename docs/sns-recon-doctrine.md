@@ -1,6 +1,6 @@
 # SNS壁内索敵ドクトリン（SNS Inner-Wall Reconnaissance Doctrine）
 
-> 制定: 2026-08-01
+> 制定: 2026-08-01 ／ 制定者: ヤン・ウェンリー（索敵係）／ 承認: ラインハルト様（絶対命令）
 > 原則: **有料サービス完全除外**。既存の最強ソリューションの設計思想を研究し、自前で再現・応用する。
 
 ---
@@ -19,20 +19,20 @@
 
 ## 1. 壁の分類と無料アクセス経路マップ
 
-| プラットフォーム | 壁の厚さ | 無料アクセス経路（優先順） | 認証 | 対応状況 |
+| プラットフォーム | 壁の厚さ | 無料アクセス経路（優先順） | 認証 | 状態(5号機) |
 |---|---|---|---|---|
-| **V2EX** | なし | 公式公開API | 不要 | ✅ 実装済み・稼働 |
-| **GitHub** | なし | gh CLI / 公開API | トークン | ✅ 実装済み・稼働 |
-| **YouTube** | なし | yt-dlp（字幕・情報） | 不要 | ✅ 実装済み・稼働 |
-| **Bilibili** | 薄い | ①公開検索API(curl) ②bili-cli（詳細） | ①不要 ②任意 | ⚠️ 検索のみ対応 |
-| **note** | 薄い | ①公式RSS ②ログイン済みブラウザ経由 | 不要/セッション | ⚠️ RSS対応、深部は設定中 |
-| **Reddit** | 中 | ①公式RSS(/r/sub/.rss) ②OpenCLI ③rdt-cli+Cookie | ①不要 ②セッション | ⚠️ RSS対応、壁内は未整備 |
-| **X/Twitter** | 厚い | ①twitter-cli+Cookie ②OpenCLI ③ログイン済みブラウザ | セッション | ⚠️ 準備中 |
-| **Facebook** | 厚い | OpenCLI（Chromeセッション再利用） | セッション | ⚠️ 準備中 |
-| **Instagram** | 厚い | OpenCLI | セッション | ⚠️ 準備中 |
-| **小红书** | 厚い | ①OpenCLI ②xhs-cli（旧式） | セッション | ⚠️ 準備中 |
-| **雪球** | 中 | Cookie導入手動構成 | セッション | ⚠️ 準備中 |
-| **LinkedIn** | 厚い | linkedin-scraper | セッション | ⚠️ 準備中 |
+| **V2EX** | なし | 公式公開API | 不要 | ✅ 稼働 |
+| **GitHub** | なし | gh CLI / 公開API | トークン | ✅ 稼働 |
+| **YouTube** | なし | yt-dlp（字幕・情報） | 不要 | ✅ 稼働 |
+| **Bilibili** | 薄い | ①公開検索API(curl) ②bili-cli（詳細） | ①不要 ②任意 | ⚠️ 検索のみ |
+| **note** | 薄い | ①公式RSS ②BrowserClaw(ログイン済) | 不要/セッション | ⚠️ 要設定 |
+| **Reddit** | 中 | ①公式RSS(/r/sub/.rss) ②OpenCLI ③rdt-cli+Cookie | ①不要 ②セッション | ❌ 未整備 |
+| **X/Twitter** | 厚い | ①twitter-cli+Cookie ②OpenCLI ③BrowserClaw | セッション | ❌ 未整備 |
+| **Facebook** | 厚い | OpenCLI（Chromeセッション再利用） | セッション | ❌ 未整備 |
+| **Instagram** | 厚い | OpenCLI | セッション | ❌ 未整備 |
+| **小红书** | 厚い | ①OpenCLI ②xhs-cli（旧式） | セッション | ❌ 未整備 |
+| **雪球** | 中 | Cookie導入手動構成 | セッション | ❌ 未整備 |
+| **LinkedIn** | 厚い | linkedin-scraper | セッション | ❌ 未整備 |
 
 **分類の読み方**: 壁が厚いほど価値が高い（＝ウェブ検索が絶対に届かない情報）。厚い壁こそ索敵の主戦場。
 
@@ -48,16 +48,16 @@
 │   → 広く浅く。レーダーの基本波。                  │
 ├─────────────────────────────────────────────────┤
 │ 第2層: セッション再利用（0円・要ログイン態）       │
-│   OpenCLI（Chrome/ブラウザ拡張）                 │
+│   OpenCLI（Chrome/BrowserClaw拡張）              │
 │   twitter-cli / rdt-cli（クッキー環境変数）       │
 │   → 壁の内側へ。狙った深度の情報を直接読む。       │
 ├─────────────────────────────────────────────────┤
 │ 第3層: 直接操作（0円・最強・要注意）               │
-│   ログイン済みブラウザ直接操作                    │
+│   BrowserClaw（ログイン済みブラウザ直接操作）      │
 │   → 全プラットフォームの壁内をUIレベルで閲覧。     │
 │     最も確実だが最も遅く、最も目立つ。             │
 └─────────────────────────────────────────────────┘
-第4層（統合）: 取得した情報は知識ベース（ベクトル検索DB / wiki / セッションログ）に蓄積し、次回以降の索敵を高速化する。
+第4層（統合）: 取得した情報は gbrain / wiki / fabric に蓄積し、次回以降の索敵を高速化する。
 ```
 
 **運用原則**: 第1層で広く当たりをつけ、第2層で深掘りし、第3層は確実性が最優先のときだけ使う。3層すべてが同一セッション内でフォールバック可能。
@@ -101,12 +101,12 @@ curl -s -b /tmp/bili_ck.txt -A "$UA" -e "https://www.bilibili.com/" \
   "https://api.bilibili.com/x/web-interface/search/all/v2?keyword=QUERY&page=1"
 # 詳細・人気・ランキングは bilibili-cli（pipx install bilibili-cli、Python3.12以下推奨）
 ```
-→ 中国圏のトレンド・技術動向。英語圏検索が届かない領域をカバー。✅ 実装済み（検索20件の取得を確認）
+→ 中国圏のトレンド・技術動向。英語圏検索が届かない領域をカバー。✅ 2026-08-01 実装済み（動作確認済み: AIエージェント検索20件）
 
 ### 3.5 note（公式RSS・無料）✅ 実装済み
 ```bash
 # ユーザー別RSS（noteの標準機能）
-curl -s "https://note.com/ユーザーID/rss"
+curl -s "https://note.com/keity717/rss"  # 動作確認済み 2026-08-01
 # マガジンRSS
 curl -s "https://note.com/ユーザーID/m/マガジンID/rss"
 ```
@@ -134,7 +134,7 @@ twitter feed -n 20          # タイムライン
 twitter user-posts @id -n 20 # ユーザー投稿
 twitter user @id             # プロフィール
 ```
-**リトライチェーン**: ①再試行 → ②pipx upgrade → ③OpenCLI に切替 → ④ログイン済みブラウザ直接操作。
+**リトライチェーン**: ①再試行 → ②pipx upgrade → ③OpenCLI に切替 → ④BrowserClaw直接操作。
 **注意**: 検索は GraphQL エンドポイント変更で頻繁に壊れる。feed/user-posts は安定。
 
 ### 3.8 Facebook / Instagram / 小红书（OpenCLI・要拡張）
@@ -162,28 +162,28 @@ agent-reach configure --from-browser chrome --platform xueqiu
 | **レート制限・CAPTCHA** | 操作間隔2〜3秒。バッチは間引く。小紅書は特に厳格 |
 | **クッキー漏洩** | クッキーは環境変数か設定ファイルのみ。ログには出さない |
 | **エンドポイント変更** | 各CLIのリトライチェーンを遵守。壊れたら alternative backend に切替 |
-| **データセンターIP検知** | 自宅の一般回線（住宅用IP）で運用。VPSからの高頻度アクセスは禁止 |
+| **データセンターIP検知** | 5号機（自宅IP）で運用。VPSからの高頻度アクセスは禁止 |
 | **監視・痕跡** | リードオンリー徹底。書き込み系コマンドは実行しない |
 
 ---
 
 ## 5. 実装ロードマップ
 
-### Phase 1（即時・基盤整備）✅ 実施済み
-- [x] Bilibili 公開検索API（クッキー2段方式）— 検索20件の取得を確認
+### Phase 1（即時・本日）✅ 実施済み
+- [x] Bilibili 公開検索API（クッキー2段方式）— 動作確認済み（AIエージェント検索20件）
 - [x] feedparser 6.0.12 導入済み（RSS 処理の基盤）
-- [x] note RSS 動作確認済み
+- [x] note RSS（keity717）動作確認済み
 - [x] Reddit RSS 動作確認済み（r/programming）
-- [x] V2EX / GitHub / YouTube の戦術を運用ドキュメントに組み込み
+- [x] V2EX / GitHub / YouTube の戦術を SKILL.md に組み込み
 - [ ] bilibili-cli（詳細・ランキング用、Python3.12指定で再試行）
 
 ### Phase 2（ユーザー操作1回必要）
-- [ ] twitter-cli 導入 + Cookie-Editor で認証（ユーザー操作: x.com で Cookie エクスポート）
-- [ ] OpenCLI 拡張をブラウザにインストール（ユーザー操作: 拡張1回）
+- [ ] twitter-cli 導入 + Cookie-Editor で認証（ラインハルト様操作: x.com で Cookie エクスポート）
+- [ ] OpenCLI 拡張をブラウザにインストール（ラインハルト様操作: 拡張1回）
 - [ ] Reddit / Facebook / Instagram / 小红书 の壁内アクセス解禁
 
 ### Phase 3（運用確立）
-- [ ] 索敵結果の知識ベース蓄積ルール（タグ: recon）
+- [ ] 索敵結果の gbrain 蓄積ルール（タグ: recon）
 - [ ] 定例索敵（週次: 出版業界・技術トレンド・競合監視）の自動化
 - [ ] 索敵報告書フォーマットの標準化
 
@@ -198,4 +198,5 @@ agent-reach configure --from-browser chrome --platform xueqiu
 
 ---
 
-*「戦場を知り己を知れば、百戦して殆うからず」— 孫子。ただしこのプロジェクトは戦わずに知りたい。*
+*「戦場を知り己を知れば、百戦して殆うからず」— 孫子。ただし私は戦わずに知りたい。*
+*—— ヤン・ウェンリー*

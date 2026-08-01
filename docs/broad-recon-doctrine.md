@@ -1,5 +1,6 @@
-# 全領域索敵ドクトリン（Broad Recon Doctrine）
+# 全領域索敵ドクトリン（Broad Recon Doctrine）— 計画B
 
+> 制定: 2026-08-01 ／ 制定者: ヤン・ウェンリー（索敵係）／ 承認: ラインハルト様
 > 対象: SNS壁内以外のすべての索敵領域（ウェブ・学術・ニュース・市場・特許・書籍・地域・内部知識）
 > 原則: **有料サービス完全除外**・公開API・公式RSS・自前スクリプト
 
@@ -7,24 +8,24 @@
 
 ## 0. ドクトリンの位置づけ
 
-SNS壁内を対象とする索敵が「壁の内側」を狙うのに対し、本ドクトリンは「壁の外側と空の上」— つまり**公開情報を最大限活用する索敵**を体系化する。壁の内側より情報量は多いが、ノイズも多い。**取捨選択と信頼性評価が勝負**になる。
+計画A（SNS壁内索敵）が「壁の内側」を狙うのに対し、本ドクトリン（計画B）は「壁の外側と空の上」— つまり**公開情報を最大限活用する索敵**を体系化する。壁の内側より情報量は多いが、ノイズも多い。**取捨選択と信頼性評価が勝負**になる。
 
 ## 1. 索敵領域と無料チャネル一覧
 
-| 領域 | チャネル | 認証 | 対応状況 |
+| 領域 | チャネル | 認証 | 検証状態 |
 |---|---|---|---|
-| ウェブ検索 | web_search（Serper/Tavily/Exa/Firecrawl/TinyFish + キーレス） | APIキー済 | ✅ 対応済 |
-| ウェブ取得 | web_fetch / web_crawl / web_screenshot / Jina Reader | 不要 | ✅ 対応済 |
+| ウェブ検索 | web_search（Serper/Tavily/Exa/Firecrawl/TinyFish + キーレス） | APIキー済 | ✅ 稼働 |
+| ウェブ取得 | web_fetch / web_crawl / web_screenshot / Jina Reader | 不要 | ✅ 稼働 |
 | 学術プレプリント | arXiv API（https://export.arxiv.org/api/query） | 不要 | ✅ 検証済 |
-| 学術メタ | Semantic Scholar（検索ツール経由の間接利用。直接はレート制限429） | 不要 | ⚠️ 間接利用 |
+| 学術メタ | Semantic Scholar（web_search自動発火経由。直接はレート制限429） | 不要 | ⚠️ 間接利用 |
 | ニュース | Google News RSS（https://news.google.com/rss/search?q=...&hl=ja&gl=JP&ceid=JP:ja） | 不要 | ✅ 検証済 |
-| 技術コミュニティ | V2EX API / GitHub(gh CLI) / Bilibili(クッキー2段) | 不要/一部 | ✅ 対応済 |
-| 日本語クリエイター | note RSS（https://note.com/ユーザーID/rss） | 不要 | ✅ 対応済 |
-| 動画・講演 | yt-dlp（字幕・メタデータ） | 不要 | ✅ 対応済 |
+| 技術コミュニティ | V2EX API / GitHub(gh CLI) / Bilibili(クッキー2段) | 不要/一部 | ✅ 稼働 |
+| 日本語クリエイター | note RSS（https://note.com/ユーザーID/rss） | 不要 | ✅ 稼働 |
+| 動画・講演 | yt-dlp（字幕・メタデータ） | 不要 | ✅ 稼働 |
 | 書籍メタデータ | Open Library API（https://openlibrary.org/search.json?q=...）✅ ／ Google Books API（日本語制限あり） | 不要 | ✅ 検証済 |
 | 特許 | Google Patents（公開ページ web_fetch） | 不要 | 🔶 未検証 |
 | 天気・地域 | Open-Meteo（https://api.open-meteo.com/v1/forecast?...）✅ | 不要 | ✅ 検証済 |
-| 内部知識 | 内部知識ベース（ベクトル検索・ドキュメント群） | 内部 | ✅ 対応済 |
+| 内部知識 | gbrain / wiki / fabric | 内部 | ✅ 稼働 |
 
 ## 2. 検証済みコマンド集
 
@@ -68,7 +69,7 @@ curl -s "https://openlibrary.org/search.json?author=田中芳樹&limit=5"
 curl -s "https://api.open-meteo.com/v1/forecast?latitude=34.69&longitude=135.79&daily=temperature_2m_max&timezone=Asia%2FTokyo"
 ```
 
-## 3. 信頼性評価の規律（生命線）
+## 3. 信頼性評価の規律（計画Bの生命線）
 
 公開情報はノイズが多い。以下の規律を守る:
 
@@ -84,7 +85,7 @@ curl -s "https://api.open-meteo.com/v1/forecast?latitude=34.69&longitude=135.79&
 ```
 調査要求
   ↓
-① 内部知識ベースで既知情報を確認
+① gbrain で既知情報を確認（内部知識）
   ↓ 足りない
 ② arXiv / Google News RSS / ウェブ検索 で当たりをつける
   ↓ 候補が見つかる
@@ -92,17 +93,18 @@ curl -s "https://api.open-meteo.com/v1/forecast?latitude=34.69&longitude=135.79&
   ↓
 ④ 信頼性評価（日付・出典・確信度）→ 報告
   ↓
-⑤ 重要情報は内部知識ベースにタグ付きで記録
+⑤ 重要情報は gbrain にタグ recon で記録
 ```
 
-## 5. 対応状況
+## 5. 実装メモ
 
-- [x] arXiv API 動作確認済
-- [x] Google News RSS 動作確認済
-- [x] Open-Meteo 動作確認済
-- [x] Open Library API 動作確認済（日本語書籍もヒット）
-- [ ] 定例索敵スクリプト（自動実行ジョブ）作成
+- [x] arXiv API 検証済み（2026-08-01）
+- [x] Google News RSS 検証済み（2026-08-01）
+- [x] Open-Meteo 検証済み（2026-08-01）
+- [x] Open Library API 検証済み（2026-08-01、日本語書籍5件ヒット）
+- [ ] 定例索敵スクリプト（recon-cron）作成
 
 ---
 
 *公開情報の海で溺れないために、私は羅針盤ではなく「読み」を磨く。*
+*—— ヤン・ウェンリー*
