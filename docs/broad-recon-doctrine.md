@@ -108,3 +108,21 @@ curl -s "https://api.open-meteo.com/v1/forecast?latitude=34.69&longitude=135.79&
 
 *公開情報の海で溺れないために、私は羅針盤ではなく「読み」を磨く。*
 *—— ヤン・ウェンリー*
+
+---
+
+## 6. 運用知見（実戦で得た罠と回避策）— 2026-08-02 追記
+
+### Open Library API
+- **`q` パラメータは3文字以上必須**。`q=AI` は 422 エラーになる。3文字未満の検索は `title=AI` 等のフィールド指定で回避する
+- 日本語クエリは動作するが、索引に無い語は0件（例: 「人工知能」→ 英語表記 "artificial intelligence" 推奨）
+- **ISBN エンドポイントは存在しない ISBN でも HTTP 200 + `{}` を返す**。空オブジェクト判定が必須
+
+### YouTube 字幕（yt-dlp）
+- デフォルト設定では字幕取得不可（PO Token 検証に引っかかる）
+- **回避策**: `--write-auto-subs --extractor-args "youtube:player_client=android_vr"` で安定取得（検証済み）
+- 429 レート制限は待機で回復する
+
+### 一般
+- 無料APIは必ずレート制限がある。間引いて使う
+- 健全性チェックは `scripts/recon-doctor.sh` で定期実行する（5チャネル・HTTP 200確認）

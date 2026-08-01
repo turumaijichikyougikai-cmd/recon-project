@@ -14,7 +14,7 @@
 #
 # 【チェック対象チャネル】
 #   1. V2EX API        : https://www.v2ex.com/api/topics/hot.json
-#   2. note RSS(ダミー) : https://note.com/example/rss   ※ダミー例（example アカウント）
+#   2. note RSS : https://note.com/keity717/rss
 #   3. Reddit RSS      : https://www.reddit.com/r/programming/.rss
 #   4. arXiv API       : https://export.arxiv.org/api/query?search_query=all:electron&max_results=1
 #   5. Google News RSS : https://news.google.com/rss/search?q=AI&hl=ja&gl=JP&ceid=JP:ja
@@ -73,8 +73,8 @@ echo ""
 # ① V2EX API（ホットトピック一覧）
 check_channel "V2EX API" "https://www.v2ex.com/api/topics/hot.json"
 
-# ② note RSS（ダミー例: example アカウント。実アカウント keity717 は公開しない）
-check_channel "note RSS(ダミー)" "https://note.com/example/rss"
+# ② note RSS（公開アカウント例: keity717）
+check_channel "note RSS" "https://note.com/keity717/rss"
 
 # ③ Reddit RSS（r/programming の最新投稿）
 check_channel "Reddit RSS" "https://www.reddit.com/r/programming/.rss"
@@ -98,7 +98,7 @@ if [ "$FAIL" -eq 0 ]; then
     exit 0
 else
     echo "⚠️  $FAIL チャネルに異常があります。要確認"
-    echo "    ※ note RSS はダミー（example アカウント）を使用している。"
+    echo "    ※ note RSS は公開アカウント例（keity717）を使用。任意のアカウントに差し替え可。"
     echo "      実アカウントへ差し替える場合は recon-doctor.sh の URL を編集すること"
     exit 1
 fi
