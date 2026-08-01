@@ -1,0 +1,25 @@
+# macOS のメタデータファイル
+.DS_Store
+
+# 秘密鍵・証明書（絶対にコミットしない）
+*.key
+*.pem
+
+# 環境変数ファイル（APIキーやシークレットを含む）
+.env
+*.env
+
+# Node.js の依存モジュール
+node_modules/
+
+# Python のキャッシュ
+__pycache__/
+
+# 一時ファイル
+/tmp/
+
+# 機密情報ディレクトリ
+secrets/
+
+# 設定ファイル（環境依存の設定値を含むため）
+config.json
